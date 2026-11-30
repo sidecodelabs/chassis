@@ -1,0 +1,18 @@
+# Coverage output from `go test -coverprofile` and `go tool cover -html`.
+coverage.out
+*.coverprofile
+coverage.html
+
+# Test binaries from `go test -c`.
+*.test
+
+# CPU and memory profiles from benchmarks.
+*.prof
+*.pprof
+
+# Go workspace files are local to a developer's machine; libraries should not commit them.
+go.work
+go.work.sum
+
+# Locally installed tool binaries (e.g. pinned linters).
+/bin/
