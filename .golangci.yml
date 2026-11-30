@@ -1,0 +1,124 @@
+version: "2"
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    # Correctness.
+    - asasalint
+    - bidichk
+    - copyloopvar
+    - durationcheck
+    - exhaustive
+    - forcetypeassert
+    - makezero
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - reassign
+    - recvcheck
+    # Errors.
+    - err113
+    - errchkjson
+    - errname
+    - errorlint
+    # HTTP, context, and SQL.
+    - bodyclose
+    - canonicalheader
+    - containedctx
+    - contextcheck
+    - fatcontext
+    - noctx
+    - nosprintfhostport
+    - rowserrcheck
+    - sqlclosecheck
+    - usestdlibvars
+    # Logging.
+    - sloglint
+    # Security.
+    - gosec
+    # Architecture: enforces the package dependency graph.
+    - depguard
+    - gochecknoglobals
+    - gochecknoinits
+    # Style and simplicity.
+    - gocognit
+    - gocritic
+    - godot
+    - misspell
+    - modernize
+    - perfsprint
+    - predeclared
+    - revive
+    - unconvert
+    - unparam
+    - intrange
+    # Tests.
+    - paralleltest
+    - thelper
+    - tparallel
+    - usetesting
+    # Hygiene.
+    - gomoddirectives
+    - nolintlint
+
+  settings:
+    depguard:
+      rules:
+        # Grows one rule per package as packages land (e.g. errx: stdlib only).
+        all:
+          deny:
+            - pkg: math/rand$
+              desc: use math/rand/v2 (or crypto/rand for anything secret)
+            - pkg: io/ioutil
+              desc: deprecated; use io and os
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+    exhaustive:
+      default-signifies-exhaustive: false
+    gocognit:
+      min-complexity: 15
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - performance
+        - style
+    govet:
+      enable-all: true
+      disable:
+        # Reordering fields for padding hurts readability; not worth it here.
+        - fieldalignment
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    sloglint:
+      attr-only: true
+      context: scope
+      static-msg: true
+      key-naming-case: snake
+
+  exclusions:
+    # No presets: every exclusion is explicit and listed below.
+    rules:
+      - path: _test\.go
+        linters:
+          - err113
+          - gochecknoglobals
+          - gosec
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    gofumpt:
+      extra-rules: true
+    goimports:
+      local-prefixes:
+        - github.com/sidecodelabs/chassis
+
+issues:
+  # Report everything; never hide repeats.
+  max-issues-per-linter: 0
+  max-same-issues: 0
