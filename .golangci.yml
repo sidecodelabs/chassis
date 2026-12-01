@@ -84,6 +84,10 @@ linters:
         - diagnostic
         - performance
         - style
+      disabled-checks:
+        # Small value types (e.g. request metadata) are passed by value on
+        # purpose; copying a few hundred bytes is cheaper than shared state.
+        - hugeParam
     govet:
       enable-all: true
       disable:
