@@ -72,6 +72,15 @@ linters:
               desc: use math/rand/v2 (or crypto/rand for anything secret)
             - pkg: io/ioutil
               desc: deprecated; use io and os
+        # ctxx is a leaf: standard library only.
+        ctxx:
+          list-mode: strict
+          files:
+            - "**/ctxx/*.go"
+          allow:
+            - $gostd
+            # The package's own external tests.
+            - github.com/sidecodelabs/chassis/ctxx$
     errcheck:
       check-type-assertions: true
       check-blank: true
