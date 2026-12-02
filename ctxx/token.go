@@ -12,19 +12,29 @@ const redacted = "[REDACTED]"
 // Token is an auth credential, such as a bearer token. Its value is
 // available only through [Token.Reveal]; every other representation
 // (fmt verbs, slog, JSON and other text encodings) yields "[REDACTED]".
+//
+// The zero Token holds the empty string. Tokens must not be compared with
+// ==, which compares identity rather than value.
 type Token struct {
-	value string
+	// value is a pointer so that a Token held in an unexported struct field,
+	// which fmt prints by reflection without calling its methods, shows only
+	// an address.
+	value *string
 }
 
 // NewToken returns a [Token] holding s.
 func NewToken(s string) Token {
-	return Token{value: s}
+	return Token{value: &s}
 }
 
 // Reveal returns the token's value. Use it only to authenticate a call,
 // never to print or log.
 func (t Token) Reveal() string {
-	return t.value
+	if t.value == nil {
+		return ""
+	}
+
+	return *t.value
 }
 
 // String returns "[REDACTED]".
